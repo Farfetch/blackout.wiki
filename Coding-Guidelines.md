@@ -1,4 +1,4 @@
-# Coding Guidelines (WORK IN PROGRESS)
+# (WORK IN PROGRESS)
 
 The following code guidelines should be followed by contributors to this package.
 
