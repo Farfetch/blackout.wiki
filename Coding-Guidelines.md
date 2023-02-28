@@ -140,11 +140,11 @@ but use this definition, instead:
 
       - Mostly for temporary types used internally.
 
-- Fixtures should be defined in files that end in `.fixtures.ts` inside folders named `__fixtures__`.
+  - Fixtures should be defined in files that end in `.fixtures.ts` inside folders named `__fixtures__`.
 
-- Test files should be defined in files that end in `.test.ts` inside folders named `__tests__`.
+  - Test files should be defined in files that end in `.test.ts` inside folders named `__tests__`.
 
-- When in doubt, look for similar implementations in other areas for guidance.
+  - When in doubt, look for similar implementations in other areas for guidance.
 
 ## Redux
 
@@ -160,7 +160,7 @@ but use this definition, instead:
 
 - Not all requests might need to be stored in the redux store. If a request is likely to not be performed by different components that are shown at the same time, you can avoid saving the state in redux but you will need to provide a hook that manages the state of the request internally so that consumers can obtain that state.
 
-  - Examples of requests that do not need to be in the store: Requests for data that are ephemeral like "return pickup requests" or "order available activities"
+  - Examples of requests that do not need to be in the store: Requests for data that is ephemeral like "return pickup requests" or "order available activities"
 
   - Examples of requests that can be in the store: These are requests for data that might persist longer in a user session, like "bag", "wishlist", "orders" or "user".
 
@@ -202,7 +202,7 @@ but use this definition, instead:
 
 ## Tsdoc
 
-- Make sure you describe the module functionality concisely and highlight any problems / gotchas that it might take. For example, if there is a client to retrieve orders for a registered user and another client to retrieve orders for a guest user, highlight that fact on the description and point the user to the other client if that was his intention. Something like this (definition of the client that fetches guest orders only): `"Fetches orders for guest users. If you want to fetch the orders for registered users use the `XXX` client, instead."`
+- Make sure you describe the module functionality concisely and highlight any problems / gotchas that it might take. For example, if there is a client to retrieve orders for a registered user and another client to retrieve orders for a guest user, highlight that fact on the description and point the user to the other client if that was his intention. Something like this (definition of the client that fetches guest orders only): `"Fetches orders for guest users. If you want to fetch the orders for registered users use the 'XXX' client, instead."`
 
 - When documenting functions, make sure its description, and the descriptions of its `@param` and `@returns` directives match the definition of the function.
 
@@ -214,7 +214,7 @@ but use this definition, instead:
 
 - Make sure that the errors thrown by clients and action factories are of the type `BlackoutError`. There is a `toBlackoutError` function in the `client` package that takes care of converting an `Error` instance to a `BlackoutError` if necessary.
 
-- Do not throw values that are not errors like `throw 'error message' instead of `throw new Error('error message')`
+- Do not throw values that are not errors like `throw 'error message'` instead of `throw new Error('error message')`
 
 ## Hooks
 
