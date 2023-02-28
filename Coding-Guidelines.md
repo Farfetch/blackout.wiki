@@ -126,7 +126,7 @@ but use this definition, instead:
     }
 ```
 
-- selectors that return the loading state related to a request that will load a group of entities (for example, from a request to `fetchUserOrders`, `fetchUserAddresses`, etc...) the name of those selectors should be `are<Entity>Loading` (for the `UserOrders` example, its loading selector should be named `areUserOrdersLoading` and not `isUserOrdersLoading`).
+- selectors that return the loading state related to a request that will load a group of entities (for example, from a request to `fetchUserOrders`, `fetchUserAddresses`, etc...) should be named as `are<Entity>Loading` (for the `UserOrders` example, its loading selector should be named `areUserOrdersLoading` and not `isUserOrdersLoading`).
 
 ## File names
 
