@@ -208,7 +208,7 @@ but use this definition, instead:
 
   - `@returns` do not need a `-` before its description but `@param` does.
 
-- Make sure the format satisfies the `tsdoc` format and no `jsdoc` tags which should not be used are inserted (like definition of the type in a @param directive as tsdoc will infer the type from typescript).
+- Make sure the format satisfies the `tsdoc` format and no `jsdoc` tags which should not be used are inserted (like definition of the type in a `@param` directive as `tsdoc` will infer the type from typescript).
 
 ## Errors
 
@@ -226,7 +226,7 @@ but use this definition, instead:
   
   - If the hook can automatically fetch data, accept an options parameter which contains an option called `enableAutoFetch` to control this auto fetching behaviour.
   
-  - Data should be returned in the `data` property unless the hook can provide multiple data from different actions. Returned data should have the same reference unless it has changed (use useMemo for that). If there is no data to return, return `undefined`. Avoid returning objects that are partially filled with properties from different endpoint calls when possible. 
+  - Data should be returned in the `data` property unless the hook can provide multiple data from different actions. Returned data should have the same reference unless it has changed (use `useMemo` for that). If there is no data to return, return `undefined`. Avoid returning objects that are partially filled with properties from different endpoint calls when possible. 
   
   - Actions should be returned under the `actions` property.
   
