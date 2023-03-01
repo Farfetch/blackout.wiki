@@ -151,6 +151,28 @@ but use this definition, instead:
 
 - selectors that return the loading state related to a request that will load a group of entities (for example, from a request to `fetchUserOrders`, `fetchUserAddresses`, etc...) should be named as `are<Entity>Loading` (for the `UserOrders` example, its loading selector should be named `areUserOrdersLoading` and not `isUserOrdersLoading`).
 
+- To name clients, we use a name that contains the HTTP method of the client as the prefix:
+
+  | HTTP Method | Name prefix | Example     |
+  | ----------- | ----------- | ----------- |
+  | GET         | get         | getOrder    |
+  | POST        | post        | postBagItem |
+  | PUT         | put         | putUser     |
+  | PATCH       | patch       | patchReturn |
+  | DELETE      | delete      | deleteToken |
+
+- To name redux actions, we try to use the following mappings from the HTTP method of the client to get the name prefix:
+
+  | HTTP Method | Name prefixes | Examples                                  |
+  | ----------- | -----------   | ----------------------------------------- |
+  | GET         | fetch         | fetchOrder                                |
+  | POST        | create, add   | addBagItem, createReturn                  |
+  | PUT         | set, update   | setBagPromocodes, updateUserSubscriptions |
+  | PATCH       | update        | updateBagItem, updateReturn               |
+  | DELETE      | remove        | removeBagItem, removeCheckoutOrderItem    |
+
+  There might be exceptions to these rules depending on the semantics of the action. If you think there is a name that fits better than the ones suggested in the table, explain why. 
+
 ## File names
 
 - Make sure file names are correct (without any lingering spaces or misspelled names).
