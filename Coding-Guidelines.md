@@ -261,3 +261,13 @@ but use this definition, instead:
     - There are some cases where you might want to allow the user to override the implicit parameter (in this example, the `orderId`) of the action. If you need to support this case, declare the parameter as optional and it should be the last parameter of the function. This is intentional to make the most common usage of not overriding this implicit parameter less cumbersome. But remember that the returned output of the hook should continue to respect the parameter passed on the hook and not the override.
 
   - If you can automatically reset data when the parameters change on a subsequent hook call, do it. However, do not do it in a `useEffect` but instead do it directly in the hook's body. Check `useCheckout` hook for an example when the passed checkoutOrderId is different than the one that is stored in redux data.
+
+## Unit Tests
+
+- Avoid expect.assertions(N) when:
+
+  - Your tests are synchronous
+
+  - You are using promises (in which case, just return the expectation)
+
+  - You are using async/await with try/catch (again, just await the expectation)
