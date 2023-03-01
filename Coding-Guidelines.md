@@ -109,21 +109,43 @@ The following code guidelines should be followed by contributors to this package
 - Enumerations should use `PascalCase` naming convention for both the name of the enum and the enum members. For example avoid this definition:
 
 ```js
-    enum MY_ENUM {
-        VALUE_1,
-        VALUE_2,
-        VALUE_3,
-    }
+ // Avoid this
+ enum MY_ENUM {
+   VALUE_1,
+   VALUE_2,
+   VALUE_3,
+ }
 ```
 
 but use this definition, instead:
 
 ```js
-    enum MyEnum {
-        Value1,
-        Value2,
-        Value3,
-    }
+ // Use this
+ enum MyEnum {
+   Value1,
+   Value2,
+   Value3,
+ }
+```
+
+- Use plural names for enums that are used as bit fields or flags and singular names otherwise:
+
+```js
+ // This is treated as a bit field or flags enum (You can have more than one interest at the same time), so it should be plural
+ enum Interests {
+   PlayFootball = 1,
+   GoShopping = 2,
+   RacingCars = 4
+ }
+```
+
+```js
+ // This is not a bit field enum (An order cannot have 2 statuses at the same time), so it should be singular
+ enum OrderStatus {
+   Pending,
+   Accepted,
+   Canceled,
+ }
 ```
 
 - selectors that return the loading state related to a request that will load a group of entities (for example, from a request to `fetchUserOrders`, `fetchUserAddresses`, etc...) should be named as `are<Entity>Loading` (for the `UserOrders` example, its loading selector should be named `areUserOrdersLoading` and not `isUserOrdersLoading`).
@@ -199,6 +221,10 @@ but use this definition, instead:
 - The monorepo should only contain `devDependencies` which are used for management tasks of the repo (jest for testing, lerna for publishing, etc...).
 
   - Careful with packages that are installed in `devDependencies` of the monorepo but are also necessary at runtime for a specific package. They might not fail when running tests since it will use the hoisted package of the monorepo but will fail at runtime when installed in another app that does not contain the required package. 
+
+- Do not add a dependency if the desired functionality is easily implementable.
+
+- If adding a dependency, it should be well-maintained and trustworthy.
 
 ## Tsdoc
 
