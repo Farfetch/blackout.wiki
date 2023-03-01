@@ -14,26 +14,6 @@ The following code guidelines should be followed by contributors to this package
 
 - If a type defined in a `@types` package is used in a publicly exported type, add the `@types` package as a `dependency` of the package (not in the monorepo!). Otherwise, the `@types` package can be installed in the monorepo as a `devDependency`.
 
-- When defining a default export for a function by using an arrow function, do not export from the same line like this:
-
-  ```js
-  export default (param: string) => ...
-  ```
-
-  but instead export it like this:
-
-  ```js
-  const myFunc = (param: string) => ...
-
-  export default myFunc;
-  ```
-
-  or even better use a function expression with a name:
-
-  ```js
-  export default function myFunc(param: string) => ...;
-  ```
-
 - Action types, reducers, middlewares and entitiesMappers should be exported under a name that refers to the area. For example:
 
   - bags action types are exported as `bagsActionTypes`;
