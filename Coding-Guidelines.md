@@ -65,7 +65,7 @@ And, instead, use this:
 
 ```js
 
-/ Avoid this
+// Use this
 import isEqual from 'lodash/isEqual';
 import get from 'lodash/get';
 
