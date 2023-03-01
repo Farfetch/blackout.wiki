@@ -51,6 +51,27 @@ The following code guidelines should be followed by contributors to this package
 - When using relative imports, prefer imports directly to the file instead of importing from the index when possible. 
 
   - This is to avoid having files that import other files unnecessarily and might lead to circular dependencies. Importing from indexes is most problematic when they export a lot of different modules (i.e. the root index files). They are fine if used sensibly.
+
+- When importing lodash modules, do not use a named import from the package and, instead import directly from the file you want. For example, avoid this:
+
+```js
+
+// Avoid this
+import { isEqual, get } from 'lodash';
+
+```
+
+And, instead, use this:
+
+```js
+
+/ Avoid this
+import isEqual from 'lodash/isEqual';
+import get from 'lodash/get';
+
+```
+
+This is because `lodash` uses commonjs modules which has some issues when used with ES modules in Node right now.
     
 ## Types
 
