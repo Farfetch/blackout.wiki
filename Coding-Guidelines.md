@@ -264,10 +264,82 @@ but use this definition, instead:
 
 ## Unit Tests
 
+- Prefer `it` instead of `test` to write your test cases.
+
+- If there are multiple tests for the same functionality, wrap them in a descriptive `describe` block.
+
+- Prefer using a `beforeEach` that calls jest.clearAllMocks() instead of calling that function manually before each test.
+
+- Use names for tests that are descriptive. For example avoid naming tests like this:
+
+```js
+
+it('should give an error', () => {
+ ...
+});
+
+```
+
+And name them like this: 
+
+```js
+
+it('should give an error when then endpoint returns an invalid response', () => {
+ ...
+});
+
+```
+
+- When testing redux selectors and reducers, test with a mocked state that is possible to be reached. For example avoid tests like these:
+
+```js
+
+it('should return the loading status of the request', () => {
+
+  // The state cannot have an error and a result at the same time
+  const mockState = {
+    isLoading: true,
+    error: new Error('dummy error'),
+    result: [{ x: 1, y: 2, z: 3 }],
+  };
+
+  ...
+
+});
+
+```
+
+And do this instead:
+
+```js
+
+it('should return the loading status of the request', () => {
+
+  // Error is null (or result could be null as well)
+  const mockState = {
+    isLoading: true,
+    error: null,
+    result: [{ x: 1, y: 2, z: 3 }],
+  };
+
+  ...
+
+});
+
+```
+
 - Avoid expect.assertions(N) when:
 
-  - Your tests are synchronous
+  - Your tests are synchronous.
 
-  - You are using promises (in which case, just return the expectation)
+  - You are using promises (in which case, just return the expectation).
 
-  - You are using async/await with try/catch (again, just await the expectation)
+  - You are using async/await with try/catch (again, just await the expectation. Check existing tests for examples when in doubt).
+
+- If the code you are testing uses timer functions (setTimeout/setInterval), use [fake timers](https://jestjs.io/docs/timer-mocks#enable-fake-timers) in your test to keep it deterministic.
+
+  - For code that uses `requestAnimationFrame` use a custom mock instead.
+
+- If you need to mock `global` properties (for example, you need to mock window.alert or console.log) that applies to all tests in your file, do not clean it up in an `afterAll` block as there is no need to do so (jest will execute each test file independently)
+
+  - This does not apply to tests that are in the same file and you do not want to use the global mocks. In that case, make sure you clean the mocks before the test begins.
